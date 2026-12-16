@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { type MeetingData, type PluginApi } from 'bigbluebutton-html-plugin-sdk';
-import { OWN_USER } from './graphql/queries';
+import { CURRENT_USER_OPTIONS, CURRENT_USER_SUBSCRIPTION } from './graphql/queries';
 import { type OwnUserResponse, type UserReaction } from './graphql/types';
 
 const pickLockSettings = (meeting: MeetingData) => ({ lockSettings: meeting.lockSettings });
@@ -13,7 +13,10 @@ const pickLockSettings = (meeting: MeetingData) => ({ lockSettings: meeting.lock
 export const useOwnHiddenReaction = (
   pluginApi: PluginApi,
 ): Omit<UserReaction, 'expiresAt'> | null => {
-  const { data } = pluginApi.useCustomSubscription<OwnUserResponse>(OWN_USER) ?? {};
+  const { data } = pluginApi.useCustomSubscription<OwnUserResponse>(
+    CURRENT_USER_SUBSCRIPTION,
+    CURRENT_USER_OPTIONS,
+  ) ?? {};
   const { data: meeting } = pluginApi.useMeetingData(pickLockSettings) ?? {};
   const {
     userId, name, color, isModerator, locked, reactionEmoji,
