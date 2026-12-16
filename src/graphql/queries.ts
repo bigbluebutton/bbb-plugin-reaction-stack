@@ -15,3 +15,16 @@ export const USER_REACTIONS = `
     }
   }
 `;
+
+export const OWN_USER = `
+  subscription OwnUser {
+    user_current {
+      userId
+      name
+      color
+      isModerator
+      locked
+      reactionEmoji
+    }
+  }
+`;

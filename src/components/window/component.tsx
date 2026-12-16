@@ -8,6 +8,7 @@ import {
 } from './styles';
 import { LottieEmoji } from '../../emojis';
 import { useDarkTheme } from '../../use-dark-theme';
+import { useOwnHiddenReaction } from '../../use-own-reaction';
 
 // Only reactions created after the plugin was loaded are shown.
 const initialCursor = new Date().toUTCString();
@@ -46,6 +47,7 @@ function ReactionWindow({
     { variables: { initialCursor } },
   );
   const [reactions, setReactions] = React.useState<Record<string, UserReaction>>({});
+  const ownHiddenReaction = useOwnHiddenReaction(pluginApi);
   const timers = React.useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const reduceMotion = useReducedMotion();
   const dark = useDarkTheme();
@@ -94,7 +96,10 @@ function ReactionWindow({
     };
   }, []);
 
-  const sorted = Object.values(reactions)
+  const shown = ownHiddenReaction
+    ? { ...reactions, [ownHiddenReaction.userId]: ownHiddenReaction }
+    : reactions;
+  const sorted = Object.values(shown)
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   const visible = sorted.slice(0, MAX_VISIBLE);
   const hidden = sorted.slice(MAX_VISIBLE);
