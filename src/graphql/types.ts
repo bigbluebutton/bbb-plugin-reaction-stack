@@ -12,3 +12,14 @@ export interface UserReaction {
 export interface UserReactionResponse {
   user_reaction_stream: UserReaction[];
 }
+
+export interface OwnUserResponse {
+  user_current: {
+    userId: string;
+    name: string;
+    color: string;
+    isModerator: boolean;
+    locked: boolean;
+    reactionEmoji: string | null;
+  }[];
+}
